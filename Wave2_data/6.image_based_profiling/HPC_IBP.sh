@@ -9,6 +9,7 @@
 
 # establish the git root and load the list of well_fov_times to process
 git_root=$(git rev-parse --show-toplevel)
+PLATE_NAME="${PLATE_NAME:-plate_2}"
 # establish the load data and load it into an array
 load_data_well_fov_file_path="${git_root}/Wave2_data/6.image_based_profiling/load_data/load_file_well_fov.txt"
 
@@ -28,27 +29,16 @@ python 1.combine_sc.py
 echo "Single cells combined. Starting QC."
 python 2.qc.py
 echo "QC done. Starting annotation."
-python 3.annotate_sc.py
+python 3.annotate_sc.py --plate_name "$PLATE_NAME"
 echo "Annotation done. Starting single cell track merging placeholder."
-python 5.single_cell_track_merging_placeholder.py
-echo "Single cell track merging placeholder done. Starting normalization."
-python 6.normalize_sc.py
+python 4.single_celltrack_merging_placeholder.py
+echo "Single cell track merging placeholder done. Starting train/test split."
+python 5.create_splits.py --plate_name "$PLATE_NAME"
+echo "Splits done. Starting normalization."
+python 6.normalize_sc.py --plate_name "$PLATE_NAME"
 echo "Normalization done. Starting feature selection."
-python 7.feature_select_sc.py
+python 7.feature_select_sc.py --plate_name "$PLATE_NAME"
 echo "Feature selection done. Starting profile aggregation."
-python 8.aggregate_profiles.py
+python 8.aggregate_profiles.py --plate_name "$PLATE_NAME"
 echo "Profile aggregation done. Starting featurization."
 
-# conda deactivate ; conda activate timelapse_deeplearning_env
-# for well_fov_time in "${well_fov_times[@]}"; do
-#     echo "Featurizing for well_fov_time: $well_fov_time"
-#     python 4a.chammi75_featurization.py --well_fov_time "$well_fov_time"
-# done
-# python 4b.chammi75_combine_sc.py
-
-# conda deactivate ; conda activate timelapse_ibp_env
-
-# python 9.harmonize_profiles.py
-
-conda deactivate
-cd ../  || exit

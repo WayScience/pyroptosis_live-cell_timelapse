@@ -1,0 +1,29 @@
+[project]
+name = "wave2-data"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "cosmicqc>=1.1.2",
+    "cytodataframe",
+    "cytotable>=1.2.6",
+    "duckdb>=2.0.0",
+    "ipykernel",
+    "matplotlib",
+    "natsort>=8.4.0",
+    "nbconvert",
+    "numpy>=2.5.4",
+    "pandas>=2.2.2,<3",
+    "parsl",
+    "pycytominer[onnx]",
+    "scikit-learn",
+    "seaborn",
+    "tifffile",
+    "timelapse-utils",
+    "torch",
+]
+
+[tool.uv.sources]
+pycytominer = { git = "https://github.com/cytomining/pycytominer", rev = "e6b596adf99b453671d565e942c88ba5b7b2015d" }
+timelapse-utils = { path = "../utils", editable = true }
